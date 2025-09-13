@@ -1,0 +1,57 @@
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 2s; }
+.heart:nth-child(3) { left: 50%; animation-delay: 4s; }
+.heart:nth-child(4) { left: 70%; animation-delay: 1s; }
+.heart:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) scale(1); opacity: 0.8; }
+  50%  { opacity: 1; }
+  100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+
+@keyframes wobble-left {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(3deg); }
+  50%      { transform: rotate(0deg); }
+  75%      { transform: rotate(-1.5deg); }
+}
+
+@keyframes wobble-right {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-3deg); }
+  50%      { transform: rotate(0deg); }
+  75%      { transform: rotate(1.5deg); }
+}
+
+/* анимация для левого облака */
+@keyframes floatLeft {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(30px); }
+}
+
+/* анимация для правого облака */
+@keyframes floatRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-40px); }
+}
+
+@keyframes wobble-left {
+  0%,100% { transform: rotate(0deg); }
+  25%     { transform: rotate(2.5deg); }
+  50%     { transform: rotate(0deg); }
+  75%     { transform: rotate(-1.5deg); }
+}
+@keyframes wobble-right {
+  0%,100% { transform: rotate(0deg); }
+  25%     { transform: rotate(-2.5deg); }
+  50%     { transform: rotate(0deg); }
+  75%     { transform: rotate(1.5deg); }
+}
+
+@keyframes heartRise {
+  0%   { transform: translate(var(--dx,0), 0)       scale(0.9);  opacity: 0; }
+  10%  { opacity: 1; }
+  70%  { transform: translate(var(--dx,0), -80px)   scale(1.05); opacity: 1; }
+  100% { transform: translate(var(--dx,0), -120px)  scale(1.1);  opacity: 0; }
+}

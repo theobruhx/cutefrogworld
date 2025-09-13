@@ -1,0 +1,203 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+  background: url("../img/background.png") no-repeat center center fixed;
+  background-size: 100%;
+}
+
+button {
+  font-family: 'GohuFont-PowerLine', sans-serif;
+}
+
+html {
+  cursor: url("../img/cursor.cur"), url("../img/cursor.png") 0 0, auto !important;
+}
+
+*, *::before, *::after 
+{
+  cursor: inherit !important;
+}
+
+/* загрузочный экран */
+
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #e6e6e6; /* заставка */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+    #loader h1 {
+      font-family: monospace;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    #startBtn {
+      padding: 10px 20px;
+      background: #edb0d9;
+      border: none;
+      color: rgb(0, 0, 0);
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    #main {
+      display: none;
+      height: 100%;
+      background: url("img/background.png") no-repeat center center;
+      background-size: cover;
+    }
+
+/* контейнер с сердечками */
+.hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1; /* ниже текста и кнопки */
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  width: 40px;
+  height: 40px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.8;
+}
+
+/* текст и кнопка поверх сердечек */
+#loader h1,
+#startBtn {
+  position: relative;
+  z-index: 2;
+}
+
+/* фроги */
+.frog {
+  position: absolute;
+  width: 120px; 
+  z-index: 2;   
+  animation: wobble 3s ease-in-out infinite;
+}
+
+/* слева жаба */
+.frog-left {
+  left: 100px;
+  bottom: 100px;
+  transform-origin: bottom center;
+  animation: wobble-left 3s ease-in-out infinite;
+}
+
+/* жаба справа */
+.frog-right {
+  right: 100px;
+  top: 100px;
+  transform-origin: top center;
+  animation: wobble-right 3s ease-in-out infinite;
+}
+
+.loader-text {
+  position: relative;
+  z-index: 2;        
+  max-width: 50%;     
+  height: auto;
+  margin-bottom: 40px; 
+}
+
+#main {
+  display: block;        
+  position: relative;    
+  min-height: 100vh;      
+  z-index: 0;
+}
+
+/* облака поверх фона и контента */
+.cloud {
+  position: absolute;
+  width: 200px;
+  height: auto;
+  z-index: 10;            
+  opacity: 0.95;
+  image-rendering: pixelated;
+  pointer-events: none;  
+}
+
+/* левое облако */
+.cloud-left {
+  top: 50px;
+  left: 5%;
+  animation: floatLeft 12s ease-in-out infinite;
+}
+
+/* правое облако */
+.cloud-right {
+  top: 120px;
+  right: 5%;
+  animation: floatRight 15s ease-in-out infinite;
+}
+
+#main {
+  position: relative;      
+  min-height: 100vh;
+}
+
+/* пара жаб */
+#frogs-pair {
+  position: absolute;      
+  left: 50%;
+  bottom: 160px;           
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;              
+  z-index: 20;             
+  pointer-events: auto;    
+}
+
+/* сами жабы */
+.pair-frog {
+  width: 160px;            
+  height: auto;
+  image-rendering: pixelated;
+  display: block;
+}
+
+/* чтобы было куда «крепиться» */
+#main {
+  position: relative;      
+  min-height: 100vh;
+}
+
+#hearts-layer {
+  position: absolute;
+  left: 50%;
+  bottom: 350px;      
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.heart-burst {
+  position: absolute;
+  width: 28px; height: 28px;
+  opacity: 0;
+  animation: heartRise var(--dur, 2.4s) linear forwards; /* важно: heartRise, НЕ floatUp */
+  image-rendering: pixelated;
+}

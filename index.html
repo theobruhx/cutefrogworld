@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="eng" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:type" content="cute_world">
+    <meta property="og:title" content="cute frog world">
+    <meta property="og:description" content="interactive cute world">
+    <title>cute frog world</title>
+    <link rel="icon" href="./img/heart1.png">
+    <link href="./stylesheets/style.css" rel="stylesheet" type="text/css"/>
+    <script src="scripts/main.js" charset="utf-8" defer></script>
+    <link href="./stylesheets/fonts.css" rel="stylesheet" type="text/css"/>
+  </head>
+
+  <body>
+    <audio id="bg-music" src="./music/salvia palth - i was all over her.mp3" preload="auto" loop></audio>
+
+    <!-- загрузочный экран -->
+    <div id="loader">
+      <div class="hearts">
+        <img src="./img/heart1.png" class="heart" alt="">
+        <img src="./img/heart1.png" class="heart" alt="">
+        <img src="./img/heart1.png" class="heart" alt="">
+        <img src="./img/heart1.png" class="heart" alt="">
+        <img src="./img/heart1.png" class="heart" alt="">
+      </div>
+
+      <img src="./img/frog1.png" alt="frog left" class="frog frog-left">
+      <img src="./img/frog2.png" alt="frog right" class="frog frog-right">
+
+      <img src="./img/text.png" alt="поздравление" class="loader-text">
+      <button id="startBtn">тыкни сюда</button>
+    </div>
+
+    <!-- основной сайт -->
+    <main id="main" style="display:none;">
+      <!-- облака -->
+      <img src="./img/cloud1.png" alt="cloud left" class="cloud cloud-left">
+      <img src="./img/cloud2.png" alt="cloud right" class="cloud cloud-right">
+
+      <!-- пара жаб -->
+      <div id="frogs-pair">
+        <img src="./img/frog11.png" alt="frog left" class="pair-frog">
+        <img src="./img/frog22.png" alt="frog right" class="pair-frog">
+      </div>
+
+       <!-- слой для сердечек -->
+        <div id="hearts-layer"></div>
+
+    </main>
+  </body>
+</html>
